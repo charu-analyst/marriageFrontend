@@ -1,0 +1,40 @@
+### Node.js
+node_modules/
+
+### Build output
+dist/
+build/
+
+### Vite
+.vite/
+
+### Environment files
+.env
+.env.*
+
+### Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+### System files
+.DS_Store
+Thumbs.db
+
+### IDE / Editor
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.env.local
+*.idea/
+
+### Misc
+coverage/
+*.class
+*.lock
+parcel-debug.log
+dist/
