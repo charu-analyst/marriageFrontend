@@ -6,6 +6,7 @@ import { templateService, orderService } from '../services/index';
 import { useAuthStore } from '../store/index';
 import Loading from '../components/Loading';
 
+
 export default function TemplateDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ export default function TemplateDetail() {
     }
   };
 
-  
+
   const handleCustomize = () => {
     if (!isAuthenticated) {
       toast.error('Please login first');
