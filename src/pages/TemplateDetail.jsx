@@ -31,6 +31,7 @@ export default function TemplateDetail() {
     }
   };
 
+  
   const handleCustomize = () => {
     if (!isAuthenticated) {
       toast.error('Please login first');
