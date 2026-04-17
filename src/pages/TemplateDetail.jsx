@@ -38,7 +38,6 @@ export default function TemplateDetail() {
       return;
     }
     if (template.isPaid) {
-      // Check if user has purchased
       toast.success('Redirecting to editor...');
     }
     navigate(`/editor/${id}`);
