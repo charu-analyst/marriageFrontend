@@ -2,6 +2,7 @@ import { FiLock, FiUnlock } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 
 export default function TemplateCard({ template, isFavorite, onFavoriteToggle }) {
+  
   return (
     <div className="card group hover:shadow-xl transition-shadow duration-300">
       {/* Image */}

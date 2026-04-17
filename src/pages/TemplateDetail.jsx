@@ -22,7 +22,7 @@ export default function TemplateDetail() {
     setLoading(true);
     try {
       const response = await templateService.getTemplateById(id);
-      setTemplate(response.data);
+      setTemplate(response.data?.data);
     } catch (error) {
       toast.error('Failed to load template');
       navigate('/templates');
@@ -37,7 +37,6 @@ export default function TemplateDetail() {
       navigate('/login');
       return;
     }
-
     if (template.isPaid) {
       // Check if user has purchased
       toast.success('Redirecting to editor...');
@@ -96,7 +95,7 @@ export default function TemplateDetail() {
           <div className="lg:col-span-2">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden">
               <img
-                src={template.previewImage || '/placeholder-template.png'}
+                src={template.fileUrl || template.content?.images?.[0] || template.content?.images?.[1] || '/placeholder-template.png'}
                 alt={template.title}
                 className="w-full h-auto"
               />
@@ -188,11 +187,10 @@ export default function TemplateDetail() {
 
                 <button
                   onClick={() => setIsFavorite(!isFavorite)}
-                  className={`w-full py-3 border-2 rounded-lg font-bold transition flex items-center justify-center space-x-2 ${
-                    isFavorite
-                      ? 'bg-red-50 border-red-600 text-red-600 hover:bg-red-100'
-                      : 'border-gray-300 text-gray-700 hover:border-red-600 hover:text-red-600'
-                  }`}
+                  className={`w-full py-3 border-2 rounded-lg font-bold transition flex items-center justify-center space-x-2 ${isFavorite
+                    ? 'bg-red-50 border-red-600 text-red-600 hover:bg-red-100'
+                    : 'border-gray-300 text-gray-700 hover:border-red-600 hover:text-red-600'
+                    }`}
                 >
                   <FiHeart size={20} />
                   <span>{isFavorite ? 'Favorited' : 'Add to Favorites'}</span>

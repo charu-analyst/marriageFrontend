@@ -48,6 +48,8 @@ export default function Templates() {
       }
 
       const response = await templateService.getAllTemplates(params);
+      console.log("response=========",response);
+      
       setTemplates(response.data?.data || []);
     } catch (error) {
       toast.error('Failed to load templates');
